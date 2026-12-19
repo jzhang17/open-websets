@@ -30,6 +30,7 @@
 │   ├── package.json
 │   ├── postcss.config.mjs
 │   ├── public/
+│   ├── styles.d.ts
 │   └── tsconfig.json
 ├── documentations/
 │   ├── aggrid_docs/ (...)
@@ -47,6 +48,7 @@
 │   │   ├── package.json
 │   │   ├── system_prompt.md
 │   │   ├── tools.ts
+│   │   ├── tsconfig.check.json
 │   │   ├── tsconfig.json
 │   │   ├── utils.ts
 │   │   ├── chatModelWithRetry.ts
@@ -74,6 +76,7 @@
 │   ├── package.json
 │   ├── system_prompt.md
 │   ├── tools.ts
+│   ├── tsconfig.check.json
 │   ├── tsconfig.json
 │   ├── utils.ts
 │   ├── chatModelWithRetry.ts
