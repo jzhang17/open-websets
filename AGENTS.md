@@ -26,6 +26,7 @@
 │   ├── eslint.config.mjs
 │   ├── lib/
 │   ├── next.config.ts
+│   ├── bun.lock
 │   ├── package-lock.json
 │   ├── package.json
 │   ├── postcss.config.mjs
@@ -44,6 +45,7 @@
 │   │   ├── graph.ts
 │   │   ├── jest.config.js
 │   │   ├── langgraph.json
+│   │   ├── bun.lock
 │   │   ├── package-lock.json
 │   │   ├── package.json
 │   │   ├── system_prompt.md
@@ -58,6 +60,7 @@
 │   │   ├── graph.ts
 │   │   ├── jest.config.js
 │   │   ├── langgraph.json
+│   │   ├── bun.lock
 │   │   ├── package-lock.json
 │   │   ├── package.json
 │   │   ├── system_prompt.md
@@ -72,6 +75,7 @@
 │   ├── graph.ts
 │   ├── jest.config.js
 │   ├── langgraph.json
+│   ├── bun.lock
 │   ├── package-lock.json
 │   ├── package.json
 │   ├── system_prompt.md
