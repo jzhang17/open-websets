@@ -3,10 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "check": "bun check --no-script --threads=2",
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "bun lint --no-script app components lib"
   },
   "dependencies": {
     "@langchain/core": "^0.3.56",

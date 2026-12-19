@@ -13,7 +13,7 @@ interface AgentRunCtx {
   send: (content: string) => void;
   stop: () => void;
   setThreadId: (id: string | null) => void;
-  stream: any;
+  stream: ReturnType<typeof useLangGraphStreamAndSend>["stream"];
 }
 
 const AgentRunContext = createContext<AgentRunCtx | undefined>(undefined);

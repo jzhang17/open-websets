@@ -13,11 +13,10 @@
  */
 
 // Original generative UI code (kept for reference):
-import React from "react";
 import { AgGridReact } from "ag-grid-react";
 import { useStreamContext } from "@langchain/langgraph-sdk/react-ui";
-import type { Entity } from "./list_gen_agent_js/graph";
-import type { QualificationItem } from "./entity_qualification_agent_js/graph";
+import type { Entity } from "./graph.js";
+import type { QualificationItem } from "./entity_qualification_agent_js/graph.js";
 
 import {
   ModuleRegistry,
@@ -40,7 +39,7 @@ interface StreamContextMeta {
 
 // Defines the AG Grid table component for generative UI
 export default {
-  agGridTable: (props: AgGridTableProps) => {
+  agGridTable: function AgGridTable(props: AgGridTableProps) {
     const { entities = [], qualificationSummary = [] } = props;
     // Access stream context if needed
     const { meta } =
