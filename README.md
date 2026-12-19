@@ -176,3 +176,6 @@ While the generative UI implementation provides an engaging exploration of LangG
 
 This batching requirement can result in extended periods without visual feedback, particularly when the first batch encounters slower processing times. While subsequent updates stream in real-time, the initial delay can impact the perceived responsiveness of the system and user experience during the early stages of entity qualification.
 
+## Bun 1.5 development
+
+Run `bun install --frozen-lockfile --ignore-scripts` inside the frontend and each LangGraph package you use. Run `bun run check`, `bun run lint` and `bun run format` in that same directory. The frontend also supports `bun run dev:bun` for local testing. Keep the npm and Yarn lockfiles for existing deployment workflows and update the corresponding Bun lockfile when dependencies change.

@@ -5,6 +5,8 @@
   "scripts": {
     "check": "bun check --no-script --threads=2",
     "dev": "next dev --turbopack",
+    "dev:bun": "bun --bun next dev --turbopack",
+    "format": "bun fmt --no-script app components hooks lib",
     "build": "next build",
     "start": "next start",
     "lint": "bun lint --no-script app components lib"
