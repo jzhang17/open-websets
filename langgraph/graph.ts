@@ -20,7 +20,7 @@ import { AIMessage, ToolMessage, HumanMessage } from "@langchain/core/messages";
 import { RunnableConfig } from "@langchain/core/runnables";
 
 // Parent graph's Entity interface includes an index
-interface Entity extends ListGenEntityInterface { 
+export interface Entity extends ListGenEntityInterface {
   index: number; 
 }
 
@@ -448,7 +448,7 @@ parentWorkflow.addNode("agentTools", parentAgentToolsNode);
 parentWorkflow.addNode("listGeneration", listGenerationGraph as any);
 parentWorkflow.addNode(
   "qualificationRouter",
-  async (state: ParentAppState, config: RunnableConfig, writer?: any) => {
+  async (state: ParentAppState, _config: RunnableConfig, writer?: any) => {
     const update: Partial<ParentAppStateUpdate> = {};
 
     // 1. Emit full entity list once

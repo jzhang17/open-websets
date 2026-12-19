@@ -9,11 +9,12 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "check": "bun check --no-script --threads=2 -p tsconfig.check.json",
     "build": "tsc",
     "clean": "rm -rf dist",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --testPathPattern=\\.test\\.ts$ --testPathIgnorePatterns=\\.int\\.test\\.ts$",
     "test:int": "node --experimental-vm-modules node_modules/jest/bin/jest.js --testPathPattern=\\.int\\.test\\.ts$",
-    "lint": "eslint src",
+    "lint": "bun lint --no-script . --ignore-pattern dist",
     "format": "prettier --write ."
   },
   "dependencies": {
@@ -31,7 +32,9 @@
     "langchain": "^0.3.14",
     "next-themes": "^0.4.6",
     "yarn": "^1.22.22",
-    "zod": "^3.24.4"
+    "zod": "^3.24.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.1.0",
@@ -50,6 +53,8 @@
     "jest": "^29.7.0",
     "prettier": "^3.3.3",
     "ts-jest": "^29.2.4",
-    "typescript": "^5.5.4"
+    "typescript": "^5.5.4",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.0.0"
   }
 }

@@ -34,6 +34,8 @@ This repository provides a Next.js based interface and several LangGraph agents 
 
 ## Setup
 
+Install Bun 1.5 or later alongside Node.js and npm. Run `bun run check` and `bun run lint` from the frontend or graph package you are changing.
+
 Install dependencies before running commands:
 
 ```bash

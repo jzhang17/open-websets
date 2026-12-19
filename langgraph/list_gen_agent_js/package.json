@@ -9,11 +9,12 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "check": "bun check --no-script --threads=2 -p tsconfig.check.json",
     "build": "tsc",
     "clean": "rm -rf dist",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --testPathPattern=\\.test\\.ts$ --testPathIgnorePatterns=\\.int\\.test\\.ts$",
     "test:int": "node --experimental-vm-modules node_modules/jest/bin/jest.js --testPathPattern=\\.int\\.test\\.ts$",
-    "lint": "eslint src",
+    "lint": "bun lint --no-script . --ignore-pattern dist",
     "format": "prettier --write ."
   },
   "dependencies": {

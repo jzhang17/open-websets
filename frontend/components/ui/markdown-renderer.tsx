@@ -2,7 +2,9 @@
 
 import React, { Suspense, useEffect, useState } from "react";
 import type { JSX } from "react";
-import Markdown from "react-markdown";
+import type { ThemedToken } from "shiki";
+import Markdown, { type Components, type ExtraProps } from "react-markdown";
+import { omit } from "remeda";
 import remarkGfm from "remark-gfm";
 
 import { cn } from "@/lib/utils";
@@ -32,7 +34,7 @@ interface HighlightedPre extends React.HTMLAttributes<HTMLPreElement> {
 
 const HighlightedPre = React.memo(
   ({ children, language, ...props }: HighlightedPre) => {
-    const [highlightedTokens, setHighlightedTokens] = useState<any[] | null>(null);
+    const [highlightedTokens, setHighlightedTokens] = useState<ThemedToken[][] | null>(null);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
@@ -81,7 +83,7 @@ const HighlightedPre = React.memo(
           {highlightedTokens.map((line, lineIndex) => (
             <React.Fragment key={lineIndex}>
               <span>
-                {line.map((token: any, tokenIndex: number) => {
+                {line.map((token, tokenIndex) => {
                   const style =
                     typeof token.htmlStyle === "string"
                       ? undefined
@@ -151,13 +153,13 @@ const CodeBlock = ({
   );
 };
 
-function childrenTakeAllStringContents(element: any): string {
+function childrenTakeAllStringContents(element: React.ReactNode): string {
   if (typeof element === "string") {
     return element;
   }
 
-  if (element?.props?.children) {
-    let children = element.props.children;
+  if (React.isValidElement<{ children?: React.ReactNode }>(element)) {
+    const children = element.props.children;
 
     if (Array.isArray(children)) {
       return children
@@ -171,7 +173,7 @@ function childrenTakeAllStringContents(element: any): string {
   return "";
 }
 
-const COMPONENTS = {
+const COMPONENTS: Components = {
   h1: withClass("h1", "text-2xl font-semibold"),
   h2: withClass("h2", "font-semibold text-xl"),
   h3: withClass("h3", "font-semibold text-lg"),
@@ -180,7 +182,8 @@ const COMPONENTS = {
   strong: withClass("strong", "font-semibold"),
   a: withClass("a", "text-primary underline underline-offset-2"),
   blockquote: withClass("blockquote", "border-l-2 border-primary pl-4"),
-  code: ({ children, className, node, ...rest }: any) => {
+  code: ({ children, className, ...props }) => {
+    const rest = omit(props, ["node", "ref"]);
     const match = /language-(\w+)/.exec(className || "");
     return match ? (
       <CodeBlock className={className} language={match[1]} {...rest}>
@@ -197,7 +200,7 @@ const COMPONENTS = {
       </code>
     );
   },
-  pre: ({ children }: any) => children,
+  pre: ({ children }) => children,
   ol: withClass("ol", "list-decimal space-y-2 pl-6"),
   ul: withClass("ul", "list-disc space-y-2 pl-6"),
   li: withClass("li", "my-1.5"),
@@ -216,16 +219,16 @@ const COMPONENTS = {
   tr: withClass("tr", "m-0 border-t p-0 even:bg-muted"),
   p: withClass("p", "whitespace-pre-wrap"),
   hr: withClass("hr", "border-foreground/20"),
-  img: ({ node, src, alt, ...props }: any) => {
+  img: ({ src, alt, ...rest }) => {
+    const props = omit(rest, ["node"]);
     if (!src) return null;
     return <img src={src} alt={alt} {...props} />;
   },
 };
 
 function withClass(Tag: keyof JSX.IntrinsicElements, classes: string) {
-  const Component = ({ node, ...props }: any) => (
-    <Tag className={classes} {...props} />
-  );
+  const Component = (props: React.HTMLAttributes<HTMLElement> & ExtraProps) =>
+    React.createElement(Tag, { className: classes, ...omit(props, ["node"]) });
   Component.displayName = Tag as string;
   return Component;
 }

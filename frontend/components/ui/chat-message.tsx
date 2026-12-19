@@ -77,7 +77,7 @@ interface ToolResult {
   toolName: string;
   result: {
     __cancelled?: boolean;
-    [key: string]: any;
+    [key: string]: unknown;
   };
 }
 
@@ -108,7 +108,7 @@ type MessagePart = TextPart | ReasoningPart | ToolInvocationPart | SourcePart;
 export interface Message {
   id: string;
   role: "user" | "assistant" | (string & {});
-  content: string;
+  content: string | TextPart;
   createdAt?: Date;
   experimental_attachments?: Attachment[];
   toolInvocations?: ToolInvocation[];
@@ -159,15 +159,15 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({
     if (
       parsedValue &&
       typeof parsedValue === 'object' &&
-      'qualificationCriteria' in (parsedValue as any) &&
-      typeof (parsedValue as any).qualificationCriteria === 'string'
+      'qualificationCriteria' in parsedValue &&
+      typeof parsedValue.qualificationCriteria === 'string'
     ) {
-      renderableTopLevelContent = (parsedValue as any).qualificationCriteria;
+      renderableTopLevelContent = parsedValue.qualificationCriteria;
     } else {
       renderableTopLevelContent = content;
     }
-  } else if (content && typeof content === 'object' && (content as any).type === 'text' && typeof (content as any).text === 'string') {
-    renderableTopLevelContent = (content as any).text;
+  } else if (content && typeof content === 'object' && content.type === 'text' && typeof content.text === 'string') {
+    renderableTopLevelContent = content.text;
   } else {
     // Important: Do not log warning if parts or toolInvocations are present,
     // as 'content' might be irrelevant or structured differently in those cases.

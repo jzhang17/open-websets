@@ -10,7 +10,7 @@ async function forwardRequest(req: NextRequest, method: string) {
   const searchParams = req.nextUrl.searchParams.toString();
   const targetUrl = `${process.env.LANGGRAPH_API_URL}${slug}${searchParams ? `?${searchParams}` : ''}`;
 
-  const requestInit: RequestInit = {
+  const requestInit: RequestInit & { duplex?: "half" } = {
     method,
     headers: {
       ...req.headers,
@@ -21,7 +21,7 @@ async function forwardRequest(req: NextRequest, method: string) {
   // Only include body for POST/PUT/PATCH requests
   if (method === "POST" || method === "PUT" || method === "PATCH") {
     requestInit.body = req.body;
-    (requestInit as any).duplex = "half";
+    requestInit.duplex = "half";
   }
 
   const resp = await fetch(targetUrl, requestInit);
